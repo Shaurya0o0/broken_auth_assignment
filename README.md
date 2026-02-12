@@ -109,3 +109,39 @@ To submit your assignment:
     *   This file must contain the terminal output of all 4 test commands (Login, Verify OTP, Get Token, Access Protected Route).
     *   Ensure the final command's output showing the `success_flag` is clearly visible in this file.
 3.  Share the link to your repository.
+
+
+---
+
+# ✅ Solution Summary
+
+This assignment has been successfully debugged and completed.
+
+## 🔧 Fixes Implemented
+
+- Fixed OTP verification issue caused by data type mismatch.
+- Ensured proper session expiration validation.
+- Corrected cookie-based session handling in `/auth/token`.
+- Implemented correct JWT generation with expiration.
+- Verified JWT authentication middleware for protected routes.
+- Successfully generated a unique `success_flag` based on the user's email.
+
+## 🚀 Final Result
+
+All required authentication steps now work correctly:
+
+1. Login generates session ID and logs OTP.
+2. OTP verification creates a valid session cookie.
+3. Session cookie is exchanged for a JWT access token.
+4. Protected route validates JWT and returns success flag.
+
+The complete successful terminal execution is available in:
+
+output.txt
+
+---
+
+## 👨‍💻 Author
+
+Shaurya Prasad
+
