@@ -1,0 +1,19 @@
+$ curl -X POST http://localhost:3000/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"shauryaprashad@gmail.com","password":"password123"}'
+{"message":"OTP sent","loginSessionId":"8xhxsp"}
+
+
+$ curl -c cookies.txt -X POST http://localhost:3000/auth/verify-otp \
+  -H "Content-Type: application/json" \
+  -d '{"loginSessionId":"8xhxsp","otp":"349819"}'
+{"message":"OTP verified","sessionId":"8xhxsp"}
+
+
+$ curl -b cookies.txt -X POST http://localhost:3000/auth/token
+{"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InNoYXVyeWFwcmFzaGFkQGdtYWlsLmNvbSIsInNlc3Npb25JZCI6Ijh4aHhzcCIsImlhdCI6MTc3MDg4MzY2MiwiZXhwIjoxNzcwODg0NTYyfQ.Ls8XJFiW15A-xVIh25F-bPJBuo5xx649AftcIdrwH7M","expires_in":900}
+
+
+$ curl -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InNoYXVyeWFwcmFzaGFkQGdtYWlsLmNvbSIsInNlc3Npb25JZCI6Ijh4aHhzcCIsImlhdCI6MTc3MDg4MzY2Mi," \
+http://localhost:3000/protected
+{"message":"Access granted","user":{"email":"shauryaprashad@gmail.com","sessionId":"8xhxsp","iat":1770883662,"exp":1770884562},"success_flag":"FLAG-c2hhdXJ5YXByYXNoYWRAZ21haWwuY29tX0NPTVBMRVRFRF9BU1NJR05NRU5U"}
